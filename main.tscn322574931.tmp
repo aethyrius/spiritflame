@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://yucbl1df5c3c"]
+
+[ext_resource type="Script" uid="uid://c7i0nulmbtgqq" path="res://player.gd" id="1_ig7tw"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_7dm0k"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_ig7tw"]
+specular_color = Color(0.6313726, 1, 1, 1)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0xm2m"]
+
+[node name="Node2D" type="Node2D" unique_id=1137109560]
+
+[node name="PlayerCam" type="Camera2D" parent="." unique_id=45723511]
+zoom = Vector2(2, 2)
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=34084140]
+motion_mode = 1
+script = ExtResource("1_ig7tw")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Player" unique_id=718177081]
+scale = Vector2(15, 15)
+mesh = SubResource("QuadMesh_7dm0k")
+texture = SubResource("CanvasTexture_ig7tw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=413745571]
+shape = SubResource("CircleShape2D_0xm2m")

@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://yucbl1df5c3c"]
+
+[ext_resource type="Script" uid="uid://c7i0nulmbtgqq" path="res://player/scripts/movement_handler.gd" id="1_0wfyh"]
+[ext_resource type="Script" uid="uid://ctxojdvijhpk1" path="res://player/scripts/combat_handler.gd" id="2_sugp2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jyhfs"]
+size = Vector2(16, 16)
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_0xm2m"]
+
+[node name="Node2D" type="Node2D" unique_id=1137109560]
+
+[node name="PlayerCam" type="Camera2D" parent="." unique_id=45723511]
+zoom = Vector2(3, 3)
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=34084140]
+motion_mode = 1
+script = ExtResource("1_0wfyh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=413745571]
+shape = SubResource("RectangleShape2D_jyhfs")
+
+[node name="CombatHandler" type="Node2D" parent="Player" unique_id=1066317017]
+script = ExtResource("2_sugp2")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=156154958]
+visible = false
+
+[node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=578880256]
+scale = Vector2(16, 16)
+texture = SubResource("CanvasTexture_0xm2m")
