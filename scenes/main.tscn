@@ -1,31 +1,148 @@
-[gd_scene format=3 uid="uid://yucbl1df5c3c"]
+[gd_scene format=3 uid="uid://c0e0vyqcwqhpn"]
 
-[ext_resource type="Script" uid="uid://c7i0nulmbtgqq" path="res://player/scripts/movement_handler.gd" id="1_0wfyh"]
-[ext_resource type="Script" uid="uid://ctxojdvijhpk1" path="res://player/scripts/combat_handler.gd" id="2_sugp2"]
+[ext_resource type="PackedScene" uid="uid://c7sl2dj8gikq7" path="res://scenes/player.tscn" id="1_tbgi4"]
+[ext_resource type="Script" uid="uid://c60m3dvy56hii" path="res://scripts/dialog_handler.gd" id="1_tefeu"]
+[ext_resource type="Script" uid="uid://4vfaxolq36iu" path="res://scenes/game_menu.gd" id="2_tefeu"]
+[ext_resource type="Resource" uid="uid://csw1s37os6xfr" path="res://scenes/rooms/field/field_data.tres" id="6_tefeu"]
+[ext_resource type="Script" uid="uid://bctgryusa18qq" path="res://scripts/items/item_database.gd" id="12_trceg"]
+[ext_resource type="Script" uid="uid://bk6fjd4uua42b" path="res://scripts/game_manager.gd" id="18_dp3eg"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_jyhfs"]
-size = Vector2(16, 16)
+[sub_resource type="Theme" id="Theme_tbgi4"]
+default_font_size = 18
 
-[sub_resource type="CanvasTexture" id="CanvasTexture_0xm2m"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1ci3i"]
+content_margin_left = 20.0
+content_margin_top = 20.0
+content_margin_right = 20.0
+content_margin_bottom = 20.0
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
 
-[node name="Node2D" type="Node2D" unique_id=1137109560]
+[sub_resource type="LabelSettings" id="LabelSettings_87csf"]
+font_size = 24
 
-[node name="PlayerCam" type="Camera2D" parent="." unique_id=45723511]
-zoom = Vector2(3, 3)
+[node name="Main" type="Node2D" unique_id=467417724]
 
-[node name="Player" type="CharacterBody2D" parent="." unique_id=34084140]
-motion_mode = 1
-script = ExtResource("1_0wfyh")
+[node name="Player" parent="." unique_id=549361148 instance=ExtResource("1_tbgi4")]
+position = Vector2(24, 120)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=413745571]
-shape = SubResource("RectangleShape2D_jyhfs")
+[node name="UI" type="CanvasLayer" parent="." unique_id=266270606]
 
-[node name="CombatHandler" type="Node2D" parent="Player" unique_id=1066317017]
-script = ExtResource("2_sugp2")
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=156154958]
+[node name="GameMenu" type="TabContainer" parent="UI" unique_id=1735148586]
 visible = false
+custom_minimum_size = Vector2(700, 350)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -350.0
+offset_top = -204.0
+offset_right = 350.0
+offset_bottom = 146.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(0.5, 0.5)
+theme = SubResource("Theme_tbgi4")
+current_tab = 2
+use_hidden_tabs_for_min_size = true
+script = ExtResource("2_tefeu")
 
-[node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=578880256]
-scale = Vector2(16, 16)
-texture = SubResource("CanvasTexture_0xm2m")
+[node name="Stats" type="Panel" parent="UI/GameMenu" unique_id=1105211212]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/GameMenu/Stats" unique_id=828644910]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="UI/GameMenu/Stats/VBoxContainer" unique_id=291080340]
+layout_mode = 2
+text = "kitsune"
+
+[node name="Items" type="Panel" parent="UI/GameMenu" unique_id=1498279195]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="Hats" type="Panel" parent="UI/GameMenu" unique_id=1210796219]
+layout_mode = 2
+metadata/_tab_index = 2
+
+[node name="Config" type="Panel" parent="UI/GameMenu" unique_id=1635605263]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 3
+
+[node name="DialogHandler" type="Control" parent="UI" unique_id=1280228451 node_paths=PackedStringArray("main_box")]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_tefeu")
+main_box = NodePath("../DialogBoxes/MainBox")
+metadata/_edit_use_anchors_ = true
+
+[node name="DialogBoxes" type="Control" parent="UI" unique_id=1006663463]
+layout_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -148.0
+offset_right = 20.0
+offset_bottom = -108.0
+grow_horizontal = 2
+grow_vertical = 0
+metadata/_edit_use_anchors_ = true
+
+[node name="MainBox" type="Label" parent="UI/DialogBoxes" unique_id=1081731640]
+visible = false
+custom_minimum_size = Vector2(500, 150)
+custom_maximum_size = Vector2(500, 150)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -125.0
+offset_top = -36.5
+offset_right = 125.0
+offset_bottom = 36.5
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_styles/normal = SubResource("StyleBoxFlat_1ci3i")
+text = "Dialog. Dialog. Dialog. This is some dialog.
+
+
+
+"
+label_settings = SubResource("LabelSettings_87csf")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+max_lines_visible = 4
+visible_characters = 0
+visible_ratio = 0.0
+
+[node name="Map" type="Control" parent="UI" unique_id=487890697]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ItemDatabase" type="Node2D" parent="." unique_id=306037333]
+script = ExtResource("12_trceg")
+
+[node name="GameManager" type="Node2D" parent="." unique_id=609413617]
+script = ExtResource("18_dp3eg")
+starting_room = ExtResource("6_tefeu")

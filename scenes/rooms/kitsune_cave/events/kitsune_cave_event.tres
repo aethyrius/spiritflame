@@ -1,0 +1,8 @@
+[gd_resource type="Resource" format=3 uid="uid://dx2anq1trpaeq"]
+
+[ext_resource type="Script" uid="uid://bmgcjb20m1nc0" path="res://scenes/rooms/kitsune_cave/events/kitsune_cave_event.gd" id="1_2380w"]
+
+[resource]
+script = ExtResource("1_2380w")
+destination1 = Vector2(-1, 3)
+speed1 = 75.0

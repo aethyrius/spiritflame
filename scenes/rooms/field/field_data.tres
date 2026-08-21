@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="RoomData" format=3 uid="uid://csw1s37os6xfr"]
+
+[ext_resource type="Script" uid="uid://dwbmkapwiplm5" path="res://scenes/rooms/event.gd" id="1_b0goa"]
+[ext_resource type="Script" uid="uid://c1aymhvyjnpna" path="res://scripts/npc_data.gd" id="2_eq4w7"]
+[ext_resource type="Script" uid="uid://bv1sutsvn2jtn" path="res://scenes/rooms/room_data.gd" id="3_3s6ya"]
+
+[resource]
+script = ExtResource("3_3s6ya")
+path = "res://scenes/rooms/field/field.tscn"
+cam_zoom = 4.0
+metadata/_custom_type_script = "uid://bv1sutsvn2jtn"

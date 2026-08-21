@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="NPC_Data" format=3 uid="uid://cplvrvccvplxs"]
+
+[ext_resource type="Script" uid="uid://c1aymhvyjnpna" path="res://scripts/npc_data.gd" id="1_ec78y"]
+
+[resource]
+script = ExtResource("1_ec78y")
+npc_id = "peasant"
+scene_path = "res://scenes/npcs/peasant.tscn"
+spawn_pos = Vector2(9, 3)
+default_dialog = "test_dialog_0"
+metadata/_custom_type_script = "uid://c1aymhvyjnpna"

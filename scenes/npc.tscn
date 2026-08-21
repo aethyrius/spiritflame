@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cxhx65hk4kbpf"]
+
+[ext_resource type="Script" uid="uid://d2ok8yyvt0xrd" path="res://scripts/npc.gd" id="1_abqhh"]
+[ext_resource type="Texture2D" uid="uid://od7i7nacrs0w" path="res://icon.svg" id="3_rv78h"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3xd07"]
+size = Vector2(16, 16)
+
+[node name="NPC" type="RigidBody2D" unique_id=1626158781]
+collision_layer = 9
+collision_mask = 9
+gravity_scale = 0.0
+freeze = true
+script = ExtResource("1_abqhh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2012963545]
+shape = SubResource("RectangleShape2D_3xd07")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=154681996]
+scale = Vector2(0.125, 0.125)
+texture = ExtResource("3_rv78h")

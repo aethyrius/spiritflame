@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://dod8um37lbk4b"]
+
+[ext_resource type="Script" uid="uid://3kixtyyh83hg" path="res://scripts/items/item.gd" id="1_pdhpq"]
+[ext_resource type="Texture2D" uid="uid://od7i7nacrs0w" path="res://icon.svg" id="2_ro8yb"]
+
+[resource]
+script = ExtResource("1_pdhpq")
+id = "0"
+item_name = "Test Item"
+description = "This is a test item."
+sprite = ExtResource("2_ro8yb")

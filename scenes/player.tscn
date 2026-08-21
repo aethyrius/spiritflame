@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://c7sl2dj8gikq7"]
+
+[ext_resource type="Script" uid="uid://cfk8ds6l1a44x" path="res://scripts/player/player.gd" id="1_fjrip"]
+[ext_resource type="Script" uid="uid://nhrvl0djkchp" path="res://scripts/player/interact_handler.gd" id="2_smehm"]
+[ext_resource type="Script" uid="uid://ctxojdvijhpk1" path="res://scripts/player/combat_handler.gd" id="3_ur7pv"]
+[ext_resource type="Script" uid="uid://e3d6i745fejv" path="res://scripts/player/combat_scripts/default_combat.gd" id="4_y4r1p"]
+[ext_resource type="Script" uid="uid://bht6qvnw6xnqy" path="res://scripts/player/combat_scripts/fire_combat.gd" id="5_d2wvv"]
+[ext_resource type="Script" uid="uid://c7i0nulmbtgqq" path="res://scripts/player/movement_handler.gd" id="6_3v2ag"]
+[ext_resource type="Script" uid="uid://b7vujlx1wf6dv" path="res://scripts/items/inventory.gd" id="7_jej6c"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ykujr"]
+size = Vector2(16, 16)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_84q0j"]
+radius = 7.5
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_d7xtn"]
+
+[node name="Player" type="CharacterBody2D" unique_id=549361148 node_paths=PackedStringArray("interact_handler", "combat_handler", "movement_handler", "inventory") groups=["player"]]
+collision_layer = 5
+motion_mode = 1
+script = ExtResource("1_fjrip")
+interact_handler = NodePath("InteractHandler")
+combat_handler = NodePath("CombatHandler")
+movement_handler = NodePath("MovementHandler")
+inventory = NodePath("PlayerInventory")
+
+[node name="InteractHandler" type="Area2D" parent="." unique_id=12935071]
+position = Vector2(16, 0)
+collision_layer = 8
+collision_mask = 8
+script = ExtResource("2_smehm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractHandler" unique_id=176538971]
+shape = SubResource("RectangleShape2D_ykujr")
+
+[node name="Sprite2D" type="Sprite2D" parent="InteractHandler" unique_id=1401249439]
+scale = Vector2(0.185, 0.185)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1623490778]
+shape = SubResource("CircleShape2D_84q0j")
+
+[node name="CombatHandler" type="Node2D" parent="." unique_id=33434385]
+script = ExtResource("3_ur7pv")
+combat_scripts = Array[Script]([null, ExtResource("4_y4r1p"), null, null, ExtResource("5_d2wvv"), null, null])
+
+[node name="CombatScript" type="Node2D" parent="CombatHandler" unique_id=1028270689]
+
+[node name="Attacks" type="Node2D" parent="CombatHandler" unique_id=1181862777]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1843951057]
+scale = Vector2(16, 16)
+texture = SubResource("CanvasTexture_d7xtn")
+
+[node name="PlayerCam" type="Camera2D" parent="." unique_id=1068286617 groups=["camera"]]
+zoom = Vector2(3, 3)
+rotation_smoothing_enabled = true
+drag_left_margin = 0.4
+drag_top_margin = 0.4
+drag_right_margin = 0.4
+drag_bottom_margin = 0.4
+editor_draw_limits = true
+
+[node name="MovementHandler" type="Node2D" parent="." unique_id=1392346252 node_paths=PackedStringArray("player", "interact_area")]
+script = ExtResource("6_3v2ag")
+player = NodePath("..")
+interact_area = NodePath("../InteractHandler")
+
+[node name="PlayerInventory" type="Node2D" parent="." unique_id=187315480]
+script = ExtResource("7_jej6c")

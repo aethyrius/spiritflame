@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://dxkg5cc2nq16x"]
+
+[ext_resource type="Script" uid="uid://c3j7d1vvrcbcf" path="res://scripts/area_projectile.gd" id="1_x2eye"]
+[ext_resource type="Texture2D" uid="uid://od7i7nacrs0w" path="res://icon.svg" id="2_u7tgx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3xd07"]
+size = Vector2(16, 32)
+
+[node name="Slash" type="Area2D" unique_id=1045121543]
+collision_layer = 4
+collision_mask = 4
+script = ExtResource("1_x2eye")
+speed = 0.0
+friction = 0.0
+despawn_time = 0.3
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=25000895]
+scale = Vector2(0.125, 0.25)
+texture = ExtResource("2_u7tgx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1906821171]
+shape = SubResource("RectangleShape2D_3xd07")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

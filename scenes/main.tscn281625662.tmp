@@ -1,0 +1,178 @@
+[gd_scene format=3 uid="uid://yucbl1df5c3c"]
+
+[ext_resource type="Script" uid="uid://c7i0nulmbtgqq" path="res://scripts/player/movement_handler.gd" id="1_0wfyh"]
+[ext_resource type="Script" uid="uid://c60m3dvy56hii" path="res://scripts/dialog_handler.gd" id="1_tefeu"]
+[ext_resource type="Script" uid="uid://ctxojdvijhpk1" path="res://scripts/player/combat_handler.gd" id="2_sugp2"]
+[ext_resource type="Script" uid="uid://cfk8ds6l1a44x" path="res://scenes/player.gd" id="3_85g3d"]
+[ext_resource type="Script" uid="uid://bht6qvnw6xnqy" path="res://scripts/player/combat_scripts/fire_combat.gd" id="3_sugp2"]
+[ext_resource type="Texture2D" uid="uid://od7i7nacrs0w" path="res://icon.svg" id="4_jyhfs"]
+[ext_resource type="Script" uid="uid://t2tuy8joogrt" path="res://scripts/cam_boundary.gd" id="4_tbgi4"]
+[ext_resource type="Script" uid="uid://nhrvl0djkchp" path="res://scripts/interact_handler.gd" id="6_tipki"]
+[ext_resource type="Script" uid="uid://b0gv8w0y6d4a1" path="res://scripts/interactables/int_dialog.gd" id="8_tipki"]
+[ext_resource type="Script" uid="uid://dr1kyi4o1m8me" path="res://scenes/health_component.gd" id="10_choun"]
+[ext_resource type="Script" uid="uid://cee031kc54vrl" path="res://scripts/breakable_object.gd" id="10_eb6dy"]
+[ext_resource type="Script" uid="uid://bctgryusa18qq" path="res://scenes/item_database.gd" id="12_trceg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tbgi4"]
+size = Vector2(500, 500)
+
+[sub_resource type="Theme" id="Theme_3xd07"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tipki"]
+content_margin_left = 50.0
+content_margin_top = 25.0
+content_margin_right = 50.0
+content_margin_bottom = 25.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6fhyq"]
+size = Vector2(24, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jyhfs"]
+size = Vector2(16, 16)
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_0xm2m"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tefeu"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3xd07"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jq8tk"]
+
+[node name="Node2D" type="Node2D" unique_id=1137109560]
+
+[node name="Bounds" type="Area2D" parent="." unique_id=261540207]
+script = ExtResource("4_tbgi4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bounds" unique_id=193780852]
+shape = SubResource("RectangleShape2D_tbgi4")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1479509896]
+
+[node name="DialogHandler" type="Control" parent="UI" unique_id=279410472 node_paths=PackedStringArray("box1")]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_tefeu")
+box1 = NodePath("../DialogBoxes/Box1")
+
+[node name="DialogBoxes" type="Control" parent="UI" unique_id=797016735]
+layout_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -148.0
+offset_right = 20.0
+offset_bottom = -108.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Box1" type="Label" parent="UI/DialogBoxes" unique_id=2078622725]
+layout_mode = 0
+offset_right = 104.0
+offset_bottom = 49.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme = SubResource("Theme_3xd07")
+theme_override_styles/normal = SubResource("StyleBoxFlat_tipki")
+vertical_alignment = 1
+
+[node name="Entities" type="Node" parent="." unique_id=1095466888]
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="Entities" unique_id=34084140]
+position = Vector2(-50, 0)
+collision_layer = 5
+motion_mode = 1
+script = ExtResource("3_85g3d")
+
+[node name="InteractHandler" type="Area2D" parent="Entities/CharacterBody2D" unique_id=1984589876]
+position = Vector2(22, 0)
+collision_layer = 8
+collision_mask = 8
+script = ExtResource("6_tipki")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Entities/CharacterBody2D/InteractHandler" unique_id=663376345]
+shape = SubResource("RectangleShape2D_6fhyq")
+
+[node name="Sprite2D" type="Sprite2D" parent="Entities/CharacterBody2D/InteractHandler" unique_id=984309615]
+scale = Vector2(0.185, 0.185)
+texture = ExtResource("4_jyhfs")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Entities/CharacterBody2D" unique_id=413745571]
+shape = SubResource("RectangleShape2D_jyhfs")
+
+[node name="CombatHandler" type="Node2D" parent="Entities/CharacterBody2D" unique_id=1066317017]
+script = ExtResource("2_sugp2")
+combat_scripts = Array[Script]([null, null, null, ExtResource("3_sugp2"), null, null])
+
+[node name="CombatScript" type="Node2D" parent="Entities/CharacterBody2D/CombatHandler" unique_id=654965419]
+
+[node name="Sprite2D" type="Sprite2D" parent="Entities/CharacterBody2D" unique_id=578880256]
+scale = Vector2(16, 16)
+texture = SubResource("CanvasTexture_0xm2m")
+
+[node name="PlayerCam" type="Camera2D" parent="Entities/CharacterBody2D" unique_id=45723511 groups=["camera"]]
+zoom = Vector2(3, 3)
+rotation_smoothing_enabled = true
+drag_left_margin = 0.4
+drag_top_margin = 0.4
+drag_right_margin = 0.4
+drag_bottom_margin = 0.4
+editor_draw_limits = true
+
+[node name="MovementHandler" type="Node2D" parent="Entities/CharacterBody2D" unique_id=1087386593 node_paths=PackedStringArray("interact_area")]
+script = ExtResource("1_0wfyh")
+interact_area = NodePath("../InteractHandler")
+
+[node name="Player" type="Node2D" parent="Entities" unique_id=1170333309 groups=["player"]]
+position = Vector2(-50, 0)
+script = ExtResource("3_85g3d")
+
+[node name="Enemy" type="RigidBody2D" parent="Entities" unique_id=458740527]
+position = Vector2(-120, 0)
+collision_layer = 5
+gravity_scale = 0.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Entities/Enemy" unique_id=1462762093]
+shape = SubResource("RectangleShape2D_tefeu")
+
+[node name="Sprite2D" type="Sprite2D" parent="Entities/Enemy" unique_id=1058353026]
+scale = Vector2(0.23, 0.23)
+texture = ExtResource("4_jyhfs")
+
+[node name="HealthComponent" type="Node2D" parent="Entities/Enemy" unique_id=566257641]
+script = ExtResource("10_choun")
+
+[node name="Environment" type="Node" parent="." unique_id=1653688267]
+
+[node name="Interactable" type="Area2D" parent="Environment" unique_id=1457086254]
+position = Vector2(94, 0)
+collision_layer = 9
+collision_mask = 9
+script = ExtResource("8_tipki")
+id = "test_dialog_0"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/Interactable" unique_id=975916338]
+shape = SubResource("RectangleShape2D_3xd07")
+
+[node name="Sprite2D" type="Sprite2D" parent="Environment/Interactable" unique_id=990743054]
+scale = Vector2(0.125, 0.125)
+texture = ExtResource("4_jyhfs")
+
+[node name="BreakableObject" type="StaticBody2D" parent="Environment" unique_id=817985875]
+script = ExtResource("10_eb6dy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/BreakableObject" unique_id=1335051458]
+shape = SubResource("RectangleShape2D_jq8tk")
+
+[node name="HealthComponent" type="Node2D" parent="Environment/BreakableObject" unique_id=381210006]
+script = ExtResource("10_choun")
+
+[node name="ItemDatabase" type="Node2D" parent="." unique_id=1560743452]
+script = ExtResource("12_trceg")
+
+[connection signal="body_entered" from="Bounds" to="Bounds" method="_on_body_entered"]

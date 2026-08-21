@@ -1,0 +1,158 @@
+[gd_scene format=3 uid="uid://djmkawpac8a8g"]
+
+[ext_resource type="Script" uid="uid://cfk8ds6l1a44x" path="res://scripts/player/player.gd" id="1_85u44"]
+[ext_resource type="Script" uid="uid://nhrvl0djkchp" path="res://scripts/player/interact_handler.gd" id="2_1el6l"]
+[ext_resource type="Script" uid="uid://ctxojdvijhpk1" path="res://scripts/player/combat_handler.gd" id="3_7rhgx"]
+[ext_resource type="Script" uid="uid://e3d6i745fejv" path="res://scripts/player/combat_scripts/default_combat.gd" id="4_vhtkd"]
+[ext_resource type="Script" uid="uid://bht6qvnw6xnqy" path="res://scripts/player/combat_scripts/fire_combat.gd" id="5_3iog5"]
+[ext_resource type="Script" uid="uid://c7i0nulmbtgqq" path="res://scripts/player/movement_handler.gd" id="6_5gfw8"]
+[ext_resource type="Script" uid="uid://b7vujlx1wf6dv" path="res://scripts/items/inventory.gd" id="7_ku8xa"]
+[ext_resource type="Script" uid="uid://c60m3dvy56hii" path="res://scripts/dialog_handler.gd" id="8_jf10h"]
+[ext_resource type="Script" uid="uid://bctgryusa18qq" path="res://scripts/items/item_database.gd" id="9_umkwv"]
+[ext_resource type="Script" uid="uid://bk6fjd4uua42b" path="res://scripts/game_manager.gd" id="10_n34lc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ykujr"]
+size = Vector2(24, 24)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_84q0j"]
+radius = 7.5
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_d7xtn"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1ci3i"]
+content_margin_left = 20.0
+content_margin_top = 20.0
+content_margin_right = 20.0
+content_margin_bottom = 20.0
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+
+[sub_resource type="LabelSettings" id="LabelSettings_87csf"]
+font_size = 24
+
+[node name="Main" type="Node2D" unique_id=467417724]
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=775902048 node_paths=PackedStringArray("interact_handler", "combat_handler", "movement_handler", "inventory")]
+position = Vector2(24, 120)
+collision_layer = 5
+motion_mode = 1
+script = ExtResource("1_85u44")
+interact_handler = NodePath("InteractHandler")
+combat_handler = NodePath("CombatHandler")
+movement_handler = NodePath("MovementHandler")
+inventory = NodePath("PlayerInventory")
+
+[node name="InteractHandler" type="Area2D" parent="Player" unique_id=602341572]
+position = Vector2(22, 0)
+collision_layer = 8
+collision_mask = 8
+script = ExtResource("2_1el6l")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/InteractHandler" unique_id=2085419335]
+shape = SubResource("RectangleShape2D_ykujr")
+
+[node name="Sprite2D" type="Sprite2D" parent="Player/InteractHandler" unique_id=1642268495]
+scale = Vector2(0.185, 0.185)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=318251568]
+shape = SubResource("CircleShape2D_84q0j")
+
+[node name="CombatHandler" type="Node2D" parent="Player" unique_id=1477569211]
+script = ExtResource("3_7rhgx")
+combat_scripts = Array[Script]([null, ExtResource("4_vhtkd"), null, null, ExtResource("5_3iog5"), null, null])
+
+[node name="CombatScript" type="Node2D" parent="Player/CombatHandler" unique_id=115790605]
+
+[node name="Attacks" type="Node2D" parent="Player/CombatHandler" unique_id=1036629705]
+
+[node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=895440760]
+scale = Vector2(16, 16)
+texture = SubResource("CanvasTexture_d7xtn")
+
+[node name="PlayerCam" type="Camera2D" parent="Player" unique_id=664433919 groups=["camera"]]
+zoom = Vector2(3, 3)
+rotation_smoothing_enabled = true
+drag_left_margin = 0.4
+drag_top_margin = 0.4
+drag_right_margin = 0.4
+drag_bottom_margin = 0.4
+editor_draw_limits = true
+
+[node name="MovementHandler" type="Node2D" parent="Player" unique_id=1620773817 node_paths=PackedStringArray("player", "interact_area")]
+script = ExtResource("6_5gfw8")
+player = NodePath("..")
+interact_area = NodePath("../InteractHandler")
+
+[node name="PlayerInventory" type="Node2D" parent="Player" unique_id=1244887080]
+script = ExtResource("7_ku8xa")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=266270606]
+
+[node name="DialogHandler" type="Control" parent="UI" unique_id=1280228451]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("8_jf10h")
+metadata/_edit_use_anchors_ = true
+
+[node name="DialogBoxes" type="Control" parent="UI" unique_id=1006663463]
+layout_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -148.0
+offset_right = 20.0
+offset_bottom = -108.0
+grow_horizontal = 2
+grow_vertical = 0
+metadata/_edit_use_anchors_ = true
+
+[node name="MainBox" type="Label" parent="UI/DialogBoxes" unique_id=1081731640]
+visible = false
+custom_minimum_size = Vector2(500, 150)
+custom_maximum_size = Vector2(500, 150)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -125.0
+offset_top = -36.5
+offset_right = 125.0
+offset_bottom = 36.5
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_styles/normal = SubResource("StyleBoxFlat_1ci3i")
+text = "Dialog. Dialog. Dialog. This is some dialog.
+
+
+
+"
+label_settings = SubResource("LabelSettings_87csf")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+max_lines_visible = 4
+visible_characters = 0
+visible_ratio = 0.0
+
+[node name="Map" type="Control" parent="UI" unique_id=487890697]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ItemDatabase" type="Node2D" parent="." unique_id=306037333]
+script = ExtResource("9_umkwv")
+
+[node name="GameManager" type="Node2D" parent="." unique_id=609413617]
+script = ExtResource("10_n34lc")

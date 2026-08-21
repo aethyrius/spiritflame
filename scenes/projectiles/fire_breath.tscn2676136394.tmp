@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://c1b5sbgeb65tx"]
+
+[ext_resource type="Script" uid="uid://12i8jsu4bywc" path="res://scripts/projectile.gd" id="1_8pysn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mrvie"]
+size = Vector2(32, 16)
+
+[node name="FireBreath" type="RigidBody2D" unique_id=961388064]
+script = ExtResource("1_8pysn")
+speed = null
+despawn = null
+duration = null
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1802914097]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=666685568]
+shape = SubResource("RectangleShape2D_mrvie")

@@ -1,0 +1,34 @@
+{
+	"test_dialog_0": {
+		"character": "Testies??",
+		"dialog": "who up testing they dialog",
+		"choice": "none",
+		"next_id": "test_dialog_1",
+		"repeatable": "yes",
+		"event": "none"
+  	},
+	"test_dialog_1": {
+		"character": "Testies??",
+		"dialog": "that's all folks",
+		"choice": "none",
+		"next_id": "none",
+		"repeatable": "yes",
+		"event": "none"
+  	},
+	"cave_dialog_0": {
+		"character": "Peasant",
+		"dialog": "The village is in trouble!",
+		"choice": "none",
+		"next_id": "cave_dialog_1",
+		"repeatable": "no",
+		"event": "none"
+	},
+	"cave_dialog_1": {
+		"character": "Peasant",
+		"dialog": "Please... You're the only one who can help us.",
+		"choice": "none",
+		"next_id": "none",
+		"repeatable": "no",
+		"event": "none"
+	}
+}

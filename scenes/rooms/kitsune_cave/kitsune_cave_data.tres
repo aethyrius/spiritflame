@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="RoomData" format=3 uid="uid://ds038jl2gcal2"]
+
+[ext_resource type="Script" uid="uid://dwbmkapwiplm5" path="res://scenes/rooms/event.gd" id="1_y24na"]
+[ext_resource type="Resource" uid="uid://dx2anq1trpaeq" path="res://scenes/rooms/kitsune_cave/events/kitsune_cave_event.tres" id="2_4q4ss"]
+[ext_resource type="Script" uid="uid://c1aymhvyjnpna" path="res://scripts/npc_data.gd" id="3_62ubn"]
+[ext_resource type="Resource" uid="uid://cplvrvccvplxs" path="res://scenes/npcs/peasant.tres" id="4_eke3b"]
+[ext_resource type="Script" uid="uid://bv1sutsvn2jtn" path="res://scenes/rooms/room_data.gd" id="5_efq7i"]
+
+[resource]
+script = ExtResource("5_efq7i")
+path = "res://scenes/rooms/kitsune_cave/kitsune_cave.tscn"
+cam_zoom = 4.0
+player_spawn_pos = Vector2(-5, 3)
+events = Dictionary[String, ExtResource("1_y24na")]({
+"event1": ExtResource("2_4q4ss")
+})
+npc_data = Array[ExtResource("3_62ubn")]([ExtResource("4_eke3b")])
